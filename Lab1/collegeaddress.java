@@ -1,0 +1,11 @@
+import java.net.*;
+public class collegeaddress {
+public static void main (String[] args) {
+try {
+InetAddress address = InetAddress.getByName("www.pascalcollege.edu.np");
+System.out.println(address);
+} catch (UnknownHostException ex) {
+System.out.println("Could not find www.pascalcollege.edu.np ");
+}
+}
+}
