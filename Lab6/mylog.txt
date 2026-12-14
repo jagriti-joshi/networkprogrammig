@@ -1,0 +1,6 @@
+Dec 14, 2026 4:33:38 PM SimpleLog main
+INFO: Program started.
+Dec 14, 2026 4:33:38 PM SimpleLog main
+WARNING: This is a warning message.
+Dec 14, 2026 4:33:38 PM SimpleLog main
+SEVERE: This is an error message.
