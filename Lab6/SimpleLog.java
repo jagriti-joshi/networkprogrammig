@@ -1,32 +1,24 @@
 
-import java.io.IOException;
-import java.util.logging.*;
+import java.io.*;
+import java.time.*;
 
 public class SimpleLog {
-
     public static void main(String[] args) {
-
         try {
-            Logger logger = Logger.getLogger("MyLogger");
+            FileWriter fw = new FileWriter("server.log", true);
+            BufferedWriter bw = new BufferedWriter(fw);
 
-            FileHandler file =
-                new FileHandler("mylog.txt", true);
+            String message = "Server started successfully";
 
-            file.setFormatter(new SimpleFormatter());
+            bw.write(LocalDateTime.now() + " : " + message);
+            bw.newLine();
 
-            logger.addHandler(file);
-            logger.setUseParentHandlers(false);
+            bw.close();
 
-            logger.info("Program started.");
-            logger.warning("This is a warning message.");
-            logger.severe("This is an error message.");
-
-            System.out.println("Log messages written successfully.");
-
-            file.close();
+            System.out.println("Log entry written successfully.");
 
         } catch (IOException e) {
-            System.out.println("Error: " + e.getMessage());
+            System.out.println(e);
         }
     }
 }
